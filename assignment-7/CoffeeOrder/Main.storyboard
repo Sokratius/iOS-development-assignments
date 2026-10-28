@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_5" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="CoffeeOrder" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="250" image="mug" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="IMG-01">
+                                <rect key="frame" x="16" y="105" width="382" height="213"/>
+                                <color key="backgroundColor" red="0.91800000000000004" green="0.86699999999999999" blue="0.80000000000000004" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="tintColor" red="0.48199999999999998" green="0.28999999999999998" blue="0.13300000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="IMG-01" secondAttribute="height" multiplier="16:9" priority="750" id="CIM-01"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="96" id="CIM-02"/>
+                                </constraints>
+                                <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="88" weight="regular"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="16"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Flat White" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LBL-T">
+                                <rect key="frame" x="16" y="339" width="282.66666666666669" height="31.333333333333314"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
+                                <color key="textColor" red="0.10000000000000001" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="1000" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1000" text="₸1 800" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LBL-P">
+                                <rect key="frame" x="310.66666666666669" y="339" width="87.333333333333314" height="31"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
+                                <color key="textColor" red="0.48199999999999998" green="0.28999999999999998" blue="0.13300000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Double ristretto with silky steamed milk. Smooth, strong and not too sweet." lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LBL-D">
+                                <rect key="frame" x="16" y="378.33333333333331" width="382" height="40.666666666666686"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="0.41999999999999998" green="0.41999999999999998" blue="0.41999999999999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SIZE" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LBL-S">
+                                <rect key="frame" x="16" y="443" width="33" height="18"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <color key="textColor" red="0.41999999999999998" green="0.41999999999999998" blue="0.41999999999999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BTN-S">
+                                <rect key="frame" x="16.000000000000007" y="469" width="120.66666666666669" height="48"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="48" id="CS-01"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="S · 250 ml" backgroundImage="SizeNormal">
+                                    <color key="titleColor" red="0.10000000000000001" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <state key="selected" backgroundImage="SizeSelected">
+                                    <color key="titleColor" red="0.36199999999999999" green="0.21199999999999999" blue="0.089999999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <connections>
+                                    <action selector="sizeTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ACT-S"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BTN-L">
+                                <rect key="frame" x="277.33333333333331" y="469" width="120.66666666666669" height="48"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="48" id="CS-03"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="L · 450 ml" backgroundImage="SizeNormal">
+                                    <color key="titleColor" red="0.10000000000000001" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <state key="selected" backgroundImage="SizeSelected">
+                                    <color key="titleColor" red="0.36199999999999999" green="0.21199999999999999" blue="0.089999999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <connections>
+                                    <action selector="sizeTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ACT-L"/>
+                                </connections>
+                            </button>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CARD-Q">
+                                <rect key="frame" x="16" y="541" width="382" height="64"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Quantity" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LBL-Q">
+                                        <rect key="frame" x="16" y="20" width="81.666666666666671" height="24"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                        <color key="textColor" red="0.10000000000000001" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BTN-MN">
+                                        <rect key="frame" x="240" y="10" width="44" height="44"/>
+                                        <color key="backgroundColor" red="0.95699999999999996" green="0.91000000000000003" blue="0.86299999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="44" id="CM-01"/>
+                                            <constraint firstAttribute="height" constant="44" id="CM-02"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
+                                        <state key="normal" title="−">
+                                            <color key="titleColor" red="0.36199999999999999" green="0.21199999999999999" blue="0.089999999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="12"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="minusTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ACT-MN"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LBL-N">
+                                        <rect key="frame" x="284" y="19" width="44" height="26"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="44" id="CN-01"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                        <color key="textColor" red="0.10000000000000001" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BTN-PL">
+                                        <rect key="frame" x="328" y="10" width="44" height="44"/>
+                                        <color key="backgroundColor" red="0.95699999999999996" green="0.91000000000000003" blue="0.86299999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="44" id="CP-01"/>
+                                            <constraint firstAttribute="height" constant="44" id="CP-02"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
+                                        <state key="normal" title="+">
+                                            <color key="titleColor" red="0.36199999999999999" green="0.21199999999999999" blue="0.089999999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="12"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="plusTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ACT-PL"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="64" id="CQ-01"/>
+                                    <constraint firstItem="LBL-Q" firstAttribute="leading" secondItem="CARD-Q" secondAttribute="leading" constant="16" id="CQ-02"/>
+                                    <constraint firstItem="LBL-Q" firstAttribute="centerY" secondItem="CARD-Q" secondAttribute="centerY" id="CQ-03"/>
+                                    <constraint firstItem="BTN-MN" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="LBL-Q" secondAttribute="trailing" constant="8" id="CQ-04"/>
+                                    <constraint firstItem="BTN-MN" firstAttribute="centerY" secondItem="CARD-Q" secondAttribute="centerY" id="CQ-05"/>
+                                    <constraint firstItem="LBL-N" firstAttribute="leading" secondItem="BTN-MN" secondAttribute="trailing" id="CQ-06"/>
+                                    <constraint firstItem="LBL-N" firstAttribute="centerY" secondItem="CARD-Q" secondAttribute="centerY" id="CQ-07"/>
+                                    <constraint firstItem="BTN-PL" firstAttribute="leading" secondItem="LBL-N" secondAttribute="trailing" id="CQ-08"/>
+                                    <constraint firstItem="BTN-PL" firstAttribute="centerY" secondItem="CARD-Q" secondAttribute="centerY" id="CQ-09"/>
+                                    <constraint firstAttribute="trailing" secondItem="BTN-PL" secondAttribute="trailing" constant="10" id="CQ-10"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="16"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BTN-O">
+                                <rect key="frame" x="16" y="760" width="382" height="52"/>
+                                <color key="backgroundColor" red="0.48199999999999998" green="0.28999999999999998" blue="0.13300000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="52" id="CO-01"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="19"/>
+                                <state key="normal" title="Add to order · ₸1 800">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="16"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="orderTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ACT-O"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" tag="1" contentMode="scaleToFill" selected="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BTN-M">
+                                <rect key="frame" x="146.66666666666666" y="469" width="120.66666666666666" height="48"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="48" id="CS-02"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="M · 350 ml" backgroundImage="SizeNormal">
+                                    <color key="titleColor" red="0.10000000000000001" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <state key="selected" backgroundImage="SizeSelected">
+                                    <color key="titleColor" red="0.36199999999999999" green="0.21199999999999999" blue="0.089999999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <connections>
+                                    <action selector="sizeTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ACT-M"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" red="0.97999999999999998" green="0.96499999999999997" blue="0.94099999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="IMG-01" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="16" id="C01"/>
+                            <constraint firstItem="IMG-01" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="C02"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="IMG-01" secondAttribute="trailing" constant="16" id="C03"/>
+                            <constraint firstItem="LBL-T" firstAttribute="top" secondItem="IMG-01" secondAttribute="bottom" constant="20" id="C04"/>
+                            <constraint firstItem="LBL-T" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="C05"/>
+                            <constraint firstItem="LBL-P" firstAttribute="leading" secondItem="LBL-T" secondAttribute="trailing" constant="12" id="C06"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="LBL-P" secondAttribute="trailing" constant="16" id="C07"/>
+                            <constraint firstItem="LBL-P" firstAttribute="firstBaseline" secondItem="LBL-T" secondAttribute="firstBaseline" id="C08"/>
+                            <constraint firstItem="LBL-D" firstAttribute="top" secondItem="LBL-T" secondAttribute="bottom" constant="8" id="C09"/>
+                            <constraint firstItem="LBL-D" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="C10"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="LBL-D" secondAttribute="trailing" constant="16" id="C11"/>
+                            <constraint firstItem="LBL-S" firstAttribute="top" secondItem="LBL-D" secondAttribute="bottom" constant="24" id="C12"/>
+                            <constraint firstItem="LBL-S" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="C13"/>
+                            <constraint firstItem="BTN-S" firstAttribute="top" secondItem="LBL-S" secondAttribute="bottom" constant="8" id="C14"/>
+                            <constraint firstItem="BTN-M" firstAttribute="top" secondItem="LBL-S" secondAttribute="bottom" constant="8" id="C15"/>
+                            <constraint firstItem="BTN-L" firstAttribute="top" secondItem="LBL-S" secondAttribute="bottom" constant="8" id="C16"/>
+                            <constraint firstItem="BTN-S" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="C17"/>
+                            <constraint firstItem="BTN-M" firstAttribute="leading" secondItem="BTN-S" secondAttribute="trailing" constant="10" id="C18"/>
+                            <constraint firstItem="BTN-L" firstAttribute="leading" secondItem="BTN-M" secondAttribute="trailing" constant="10" id="C19"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="BTN-L" secondAttribute="trailing" constant="16" id="C20"/>
+                            <constraint firstItem="BTN-M" firstAttribute="width" secondItem="BTN-S" secondAttribute="width" id="C21"/>
+                            <constraint firstItem="BTN-L" firstAttribute="width" secondItem="BTN-S" secondAttribute="width" id="C22"/>
+                            <constraint firstItem="CARD-Q" firstAttribute="top" secondItem="BTN-S" secondAttribute="bottom" constant="24" id="C23"/>
+                            <constraint firstItem="CARD-Q" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="C24"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="CARD-Q" secondAttribute="trailing" constant="16" id="C25"/>
+                            <constraint firstItem="BTN-O" firstAttribute="top" relation="greaterThanOrEqual" secondItem="CARD-Q" secondAttribute="bottom" constant="16" id="C26"/>
+                            <constraint firstItem="BTN-O" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="C27"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="BTN-O" secondAttribute="trailing" constant="16" id="C28"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="BTN-O" secondAttribute="bottom" constant="16" id="C29"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="descriptionLabel" destination="LBL-D" id="OUT-D"/>
+                        <outlet property="orderButton" destination="BTN-O" id="OUT-O"/>
+                        <outlet property="priceLabel" destination="LBL-P" id="OUT-P"/>
+                        <outlet property="quantityLabel" destination="LBL-N" id="OUT-N"/>
+                        <outlet property="titleLabel" destination="LBL-T" id="OUT-T"/>
+                        <outletCollection property="sizeButtons" destination="BTN-S" collectionClass="NSMutableArray" id="OUT-S1"/>
+                        <outletCollection property="sizeButtons" destination="BTN-M" collectionClass="NSMutableArray" id="OUT-S2"/>
+                        <outletCollection property="sizeButtons" destination="BTN-L" collectionClass="NSMutableArray" id="OUT-S3"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="20" y="-2"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="SizeNormal" width="32.333332061767578" height="32.333332061767578"/>
+        <image name="SizeSelected" width="32.333332061767578" height="32.333332061767578"/>
+        <image name="mug" catalog="system" width="128" height="125"/>
+    </resources>
+</document>
