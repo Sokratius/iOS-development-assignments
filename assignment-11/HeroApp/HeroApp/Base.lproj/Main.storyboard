@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="NAV">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="NAV-SCENE">
+            <objects>
+                <navigationController id="NAV" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="NAV-BAR">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="LIST" kind="relationship" relationship="rootViewController" id="NAV-ROOT"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NAV-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-700" y="100"/>
+        </scene>
+        <!--Heroes-->
+        <scene sceneID="LIST-SCENE">
+            <objects>
+                <viewController id="LIST" customClass="HeroesViewController" customModule="HeroApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="LIST-VIEW">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="72" estimatedRowHeight="72" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="TABLE">
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="HeroCell" rowHeight="72" id="CELL" customClass="HeroCell" customModule="HeroApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="72"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="CELL" id="CELL-CONTENT">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="72"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-CARD">
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-GENDER">
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="28" id="CELL-GW"/>
+                                                                <constraint firstAttribute="height" constant="28" id="CELL-GH"/>
+                                                            </constraints>
+                                                            <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="22" weight="semibold"/>
+                                                        </imageView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Hero name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-NAME">
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-CHEVRON">
+                                                            <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                            <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="14" weight="semibold"/>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="CELL-GENDER" firstAttribute="leading" secondItem="CELL-CARD" secondAttribute="leading" constant="16" id="CELL-C1"/>
+                                                        <constraint firstItem="CELL-GENDER" firstAttribute="centerY" secondItem="CELL-CARD" secondAttribute="centerY" id="CELL-C2"/>
+                                                        <constraint firstItem="CELL-NAME" firstAttribute="leading" secondItem="CELL-GENDER" secondAttribute="trailing" constant="14" id="CELL-C3"/>
+                                                        <constraint firstItem="CELL-NAME" firstAttribute="centerY" secondItem="CELL-CARD" secondAttribute="centerY" id="CELL-C4"/>
+                                                        <constraint firstItem="CELL-CHEVRON" firstAttribute="leading" secondItem="CELL-NAME" secondAttribute="trailing" constant="12" id="CELL-C5"/>
+                                                        <constraint firstAttribute="trailing" secondItem="CELL-CHEVRON" secondAttribute="trailing" constant="16" id="CELL-C6"/>
+                                                        <constraint firstItem="CELL-CHEVRON" firstAttribute="centerY" secondItem="CELL-CARD" secondAttribute="centerY" id="CELL-C7"/>
+                                                    </constraints>
+                                                    <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="16"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="CELL-CARD" firstAttribute="top" secondItem="CELL-CONTENT" secondAttribute="top" constant="5" id="CELL-K1"/>
+                                                <constraint firstItem="CELL-CARD" firstAttribute="leading" secondItem="CELL-CONTENT" secondAttribute="leading" constant="16" id="CELL-K2"/>
+                                                <constraint firstAttribute="trailing" secondItem="CELL-CARD" secondAttribute="trailing" constant="16" id="CELL-K3"/>
+                                                <constraint firstAttribute="bottom" secondItem="CELL-CARD" secondAttribute="bottom" constant="5" id="CELL-K4"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="cardView" destination="CELL-CARD" id="CELL-O1"/>
+                                            <outlet property="genderImageView" destination="CELL-GENDER" id="CELL-O2"/>
+                                            <outlet property="nameLabel" destination="CELL-NAME" id="CELL-O3"/>
+                                            <segue destination="DET" kind="show" identifier="showDetail" id="SEG-DETAIL"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="LIST" id="TABLE-DS"/>
+                                </connections>
+                            </tableView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="SPINNER"/>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="LIST-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="TABLE" firstAttribute="top" secondItem="LIST-VIEW" secondAttribute="top" id="LIST-C1"/>
+                            <constraint firstItem="TABLE" firstAttribute="leading" secondItem="LIST-VIEW" secondAttribute="leading" id="LIST-C2"/>
+                            <constraint firstAttribute="trailing" secondItem="TABLE" secondAttribute="trailing" id="LIST-C3"/>
+                            <constraint firstAttribute="bottom" secondItem="TABLE" secondAttribute="bottom" id="LIST-C4"/>
+                            <constraint firstItem="SPINNER" firstAttribute="centerX" secondItem="LIST-SAFE" secondAttribute="centerX" id="LIST-C5"/>
+                            <constraint firstItem="SPINNER" firstAttribute="centerY" secondItem="LIST-SAFE" secondAttribute="centerY" id="LIST-C6"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Heroes" largeTitleDisplayMode="always" id="LIST-ITEM"/>
+                    <connections>
+                        <outlet property="activityIndicator" destination="SPINNER" id="LIST-O1"/>
+                        <outlet property="tableView" destination="TABLE" id="LIST-O2"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="LIST-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="100" y="100"/>
+        </scene>
+        <!--Hero Detail-->
+        <scene sceneID="DET-SCENE">
+            <objects>
+                <viewController id="DET" customClass="HeroDetailViewController" customModule="HeroApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DET-VIEW">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SCROLL">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="MAIN-STACK">
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="HERO-IMAGE">
+                                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                                <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" secondItem="HERO-IMAGE" secondAttribute="height" multiplier="4:5" id="HERO-RATIO"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="24"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+                                            </imageView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="HEADER-STACK">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Hero" numberOfLines="0" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NAME">
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="32"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Full name" numberOfLines="0" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FULLNAME">
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="BADGES">
+                                                        <subviews>
+                                                            <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BADGE-ALIGN">
+                                                                <buttonConfiguration key="configuration" style="tinted" title="Hero" imagePadding="6" cornerStyle="capsule"/>
+                                                            </button>
+                                                            <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" horizontalCompressionResistancePriority="749" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BADGE-PUB">
+                                                                <color key="tintColor" systemColor="systemIndigoColor"/>
+                                                                <buttonConfiguration key="configuration" style="tinted" image="book.closed.fill" catalog="system" title="Publisher" imagePadding="6" cornerStyle="capsule"/>
+                                                            </button>
+                                                            <view contentMode="scaleToFill" horizontalHuggingPriority="1" translatesAutoresizingMaskIntoConstraints="NO" id="BADGE-SPACER"/>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="STATS-CARD">
+    <subviews>
+        
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="STATS-STACK">
+    <subviews>
+        <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="STATS-HEAD">
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Powerstats" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="STATS-TITLE">
+                    <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" text="Tap to replay" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="STATS-HINT">
+                    <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                    <color key="textColor" systemColor="tertiaryLabelColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+        </stackView>
+        
+<stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ST1-ROW" alignment="center">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Intelligence" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST1-NAME">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="92" id="ST1-NW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <progressView opaque="NO" tag="1" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="ST1-BAR">
+            <constraints><constraint firstAttribute="height" constant="8" id="ST1-BH"/></constraints>
+            <color key="progressTintColor" systemColor="systemBlueColor"/>
+            <color key="trackTintColor" systemColor="systemFillColor"/>
+            <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="4"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+        </progressView>
+        <label opaque="NO" userInteractionEnabled="NO" tag="1" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="0" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST1-VAL">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="34" id="ST1-VW"/></constraints>
+            <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ST2-ROW" alignment="center">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Strength" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST2-NAME">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="92" id="ST2-NW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <progressView opaque="NO" tag="2" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="ST2-BAR">
+            <constraints><constraint firstAttribute="height" constant="8" id="ST2-BH"/></constraints>
+            <color key="progressTintColor" systemColor="systemRedColor"/>
+            <color key="trackTintColor" systemColor="systemFillColor"/>
+            <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="4"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+        </progressView>
+        <label opaque="NO" userInteractionEnabled="NO" tag="2" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="0" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST2-VAL">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="34" id="ST2-VW"/></constraints>
+            <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ST3-ROW" alignment="center">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Speed" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST3-NAME">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="92" id="ST3-NW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <progressView opaque="NO" tag="3" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="ST3-BAR">
+            <constraints><constraint firstAttribute="height" constant="8" id="ST3-BH"/></constraints>
+            <color key="progressTintColor" systemColor="systemYellowColor"/>
+            <color key="trackTintColor" systemColor="systemFillColor"/>
+            <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="4"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+        </progressView>
+        <label opaque="NO" userInteractionEnabled="NO" tag="3" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="0" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST3-VAL">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="34" id="ST3-VW"/></constraints>
+            <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ST4-ROW" alignment="center">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Durability" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST4-NAME">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="92" id="ST4-NW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <progressView opaque="NO" tag="4" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="ST4-BAR">
+            <constraints><constraint firstAttribute="height" constant="8" id="ST4-BH"/></constraints>
+            <color key="progressTintColor" systemColor="systemGreenColor"/>
+            <color key="trackTintColor" systemColor="systemFillColor"/>
+            <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="4"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+        </progressView>
+        <label opaque="NO" userInteractionEnabled="NO" tag="4" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="0" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST4-VAL">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="34" id="ST4-VW"/></constraints>
+            <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ST5-ROW" alignment="center">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Power" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST5-NAME">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="92" id="ST5-NW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <progressView opaque="NO" tag="5" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="ST5-BAR">
+            <constraints><constraint firstAttribute="height" constant="8" id="ST5-BH"/></constraints>
+            <color key="progressTintColor" systemColor="systemPurpleColor"/>
+            <color key="trackTintColor" systemColor="systemFillColor"/>
+            <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="4"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+        </progressView>
+        <label opaque="NO" userInteractionEnabled="NO" tag="5" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="0" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST5-VAL">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="34" id="ST5-VW"/></constraints>
+            <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ST6-ROW" alignment="center">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Combat" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST6-NAME">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="92" id="ST6-NW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <progressView opaque="NO" tag="6" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="ST6-BAR">
+            <constraints><constraint firstAttribute="height" constant="8" id="ST6-BH"/></constraints>
+            <color key="progressTintColor" systemColor="systemOrangeColor"/>
+            <color key="trackTintColor" systemColor="systemFillColor"/>
+            <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="4"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+        </progressView>
+        <label opaque="NO" userInteractionEnabled="NO" tag="6" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="0" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST6-VAL">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="34" id="ST6-VW"/></constraints>
+            <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+    <constraints>
+        <constraint firstItem="STATS-STACK" firstAttribute="top" secondItem="STATS-CARD" secondAttribute="top" constant="18" id="STATS-CARD-T"/>
+        <constraint firstItem="STATS-STACK" firstAttribute="leading" secondItem="STATS-CARD" secondAttribute="leading" constant="16" id="STATS-CARD-L"/>
+        <constraint firstItem="STATS-CARD" firstAttribute="trailing" secondItem="STATS-STACK" secondAttribute="trailing" constant="16" id="STATS-CARD-R"/>
+        <constraint firstItem="STATS-CARD" firstAttribute="bottom" secondItem="STATS-STACK" secondAttribute="bottom" constant="18" id="STATS-CARD-B"/>
+    </constraints>
+    <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="20"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+    <connections>
+        <outletCollection property="gestureRecognizers" destination="TAP-STATS" appends="YES" id="TAP-STATS-C"/>
+    </connections>
+</view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="INFO-CARD">
+    <subviews>
+        
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="18" translatesAutoresizingMaskIntoConstraints="NO" id="INFO-OUTER">
+    <subviews>
+        <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="INFO-SEG">
+            <segments>
+                <segment title="Appearance"/>
+                <segment title="Biography"/>
+            </segments>
+            <connections>
+                <action selector="infoSegmentChanged:" destination="DET" eventType="valueChanged" id="INFO-SEG-A"/>
+            </connections>
+        </segmentedControl>
+        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="INFO-STACK">
+            <subviews>
+                
+<stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="IN1-ROW">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" tag="1" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN1-KEY">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="96" id="IN1-KW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <label opaque="NO" userInteractionEnabled="NO" tag="1" contentMode="left" horizontalHuggingPriority="249" text="Value" textAlignment="right" numberOfLines="0" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN1-VAL">
+            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="IN2-ROW">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" tag="2" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN2-KEY">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="96" id="IN2-KW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <label opaque="NO" userInteractionEnabled="NO" tag="2" contentMode="left" horizontalHuggingPriority="249" text="Value" textAlignment="right" numberOfLines="0" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN2-VAL">
+            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="IN3-ROW">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" tag="3" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN3-KEY">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="96" id="IN3-KW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <label opaque="NO" userInteractionEnabled="NO" tag="3" contentMode="left" horizontalHuggingPriority="249" text="Value" textAlignment="right" numberOfLines="0" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN3-VAL">
+            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="IN4-ROW">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" tag="4" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN4-KEY">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="96" id="IN4-KW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <label opaque="NO" userInteractionEnabled="NO" tag="4" contentMode="left" horizontalHuggingPriority="249" text="Value" textAlignment="right" numberOfLines="0" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN4-VAL">
+            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="IN5-ROW">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" tag="5" contentMode="left" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN5-KEY">
+            <constraints><constraint firstAttribute="width" relation="greaterThanOrEqual" constant="96" id="IN5-KW"/></constraints>
+            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+            <color key="textColor" systemColor="secondaryLabelColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+        <label opaque="NO" userInteractionEnabled="NO" tag="5" contentMode="left" horizontalHuggingPriority="249" text="Value" textAlignment="right" numberOfLines="0" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IN5-VAL">
+            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+        </label>
+    </subviews>
+</stackView>
+            </subviews>
+        </stackView>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+    <constraints>
+        <constraint firstItem="INFO-OUTER" firstAttribute="top" secondItem="INFO-CARD" secondAttribute="top" constant="18" id="INFO-CARD-T"/>
+        <constraint firstItem="INFO-OUTER" firstAttribute="leading" secondItem="INFO-CARD" secondAttribute="leading" constant="16" id="INFO-CARD-L"/>
+        <constraint firstItem="INFO-CARD" firstAttribute="trailing" secondItem="INFO-OUTER" secondAttribute="trailing" constant="16" id="INFO-CARD-R"/>
+        <constraint firstItem="INFO-CARD" firstAttribute="bottom" secondItem="INFO-OUTER" secondAttribute="bottom" constant="18" id="INFO-CARD-B"/>
+    </constraints>
+    <userDefinedRuntimeAttributes>
+    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="20"/></userDefinedRuntimeAttribute>
+</userDefinedRuntimeAttributes>
+</view>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="MAIN-STACK" firstAttribute="top" secondItem="SCROLL-CONTENT" secondAttribute="top" constant="12" id="SC-1"/>
+                                    <constraint firstItem="MAIN-STACK" firstAttribute="leading" secondItem="SCROLL-CONTENT" secondAttribute="leading" constant="16" id="SC-2"/>
+                                    <constraint firstItem="SCROLL-CONTENT" firstAttribute="trailing" secondItem="MAIN-STACK" secondAttribute="trailing" constant="16" id="SC-3"/>
+                                    <constraint firstItem="SCROLL-CONTENT" firstAttribute="bottom" secondItem="MAIN-STACK" secondAttribute="bottom" constant="32" id="SC-4"/>
+                                    <constraint firstItem="MAIN-STACK" firstAttribute="width" secondItem="SCROLL-FRAME" secondAttribute="width" constant="-32" id="SC-5"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="SCROLL-CONTENT"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="SCROLL-FRAME"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="DET-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="SCROLL" firstAttribute="top" secondItem="DET-VIEW" secondAttribute="top" id="DET-C1"/>
+                            <constraint firstItem="SCROLL" firstAttribute="leading" secondItem="DET-VIEW" secondAttribute="leading" id="DET-C2"/>
+                            <constraint firstAttribute="trailing" secondItem="SCROLL" secondAttribute="trailing" id="DET-C3"/>
+                            <constraint firstAttribute="bottom" secondItem="SCROLL" secondAttribute="bottom" id="DET-C4"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Hero" largeTitleDisplayMode="never" id="DET-ITEM"/>
+                    <connections>
+                        <outlet property="heroImageView" destination="HERO-IMAGE" id="DET-O1"/>
+                        <outlet property="nameLabel" destination="NAME" id="DET-O2"/>
+                        <outlet property="fullNameLabel" destination="FULLNAME" id="DET-O3"/>
+                        <outlet property="alignmentBadge" destination="BADGE-ALIGN" id="DET-O4"/>
+                        <outlet property="publisherBadge" destination="BADGE-PUB" id="DET-O5"/>
+                        <outlet property="infoSegmentedControl" destination="INFO-SEG" id="DET-O6"/>
+                        <outlet property="infoStackView" destination="INFO-STACK" id="DET-O7"/>
+                        <outletCollection property="statBars" destination="ST1-BAR" collectionClass="NSMutableArray" id="OC-SB1"/>
+<outletCollection property="statValueLabels" destination="ST1-VAL" collectionClass="NSMutableArray" id="OC-SV1"/>
+<outletCollection property="statBars" destination="ST2-BAR" collectionClass="NSMutableArray" id="OC-SB2"/>
+<outletCollection property="statValueLabels" destination="ST2-VAL" collectionClass="NSMutableArray" id="OC-SV2"/>
+<outletCollection property="statBars" destination="ST3-BAR" collectionClass="NSMutableArray" id="OC-SB3"/>
+<outletCollection property="statValueLabels" destination="ST3-VAL" collectionClass="NSMutableArray" id="OC-SV3"/>
+<outletCollection property="statBars" destination="ST4-BAR" collectionClass="NSMutableArray" id="OC-SB4"/>
+<outletCollection property="statValueLabels" destination="ST4-VAL" collectionClass="NSMutableArray" id="OC-SV4"/>
+<outletCollection property="statBars" destination="ST5-BAR" collectionClass="NSMutableArray" id="OC-SB5"/>
+<outletCollection property="statValueLabels" destination="ST5-VAL" collectionClass="NSMutableArray" id="OC-SV5"/>
+<outletCollection property="statBars" destination="ST6-BAR" collectionClass="NSMutableArray" id="OC-SB6"/>
+<outletCollection property="statValueLabels" destination="ST6-VAL" collectionClass="NSMutableArray" id="OC-SV6"/>
+                        <outletCollection property="infoTitleLabels" destination="IN1-KEY" collectionClass="NSMutableArray" id="OC-IK1"/>
+<outletCollection property="infoValueLabels" destination="IN1-VAL" collectionClass="NSMutableArray" id="OC-IV1"/>
+<outletCollection property="infoTitleLabels" destination="IN2-KEY" collectionClass="NSMutableArray" id="OC-IK2"/>
+<outletCollection property="infoValueLabels" destination="IN2-VAL" collectionClass="NSMutableArray" id="OC-IV2"/>
+<outletCollection property="infoTitleLabels" destination="IN3-KEY" collectionClass="NSMutableArray" id="OC-IK3"/>
+<outletCollection property="infoValueLabels" destination="IN3-VAL" collectionClass="NSMutableArray" id="OC-IV3"/>
+<outletCollection property="infoTitleLabels" destination="IN4-KEY" collectionClass="NSMutableArray" id="OC-IK4"/>
+<outletCollection property="infoValueLabels" destination="IN4-VAL" collectionClass="NSMutableArray" id="OC-IV4"/>
+<outletCollection property="infoTitleLabels" destination="IN5-KEY" collectionClass="NSMutableArray" id="OC-IK5"/>
+<outletCollection property="infoValueLabels" destination="IN5-VAL" collectionClass="NSMutableArray" id="OC-IV5"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DET-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <tapGestureRecognizer id="TAP-STATS">
+                    <connections>
+                        <action selector="statsCardTapped:" destination="DET" id="TAP-STATS-A"/>
+                    </connections>
+                </tapGestureRecognizer>
+            </objects>
+            <point key="canvasLocation" x="900" y="100"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="book.closed.fill" catalog="system" width="115" height="128"/>
+        <image name="chevron.right" catalog="system" width="97" height="128"/>
+        <systemColor name="systemBackgroundColor"><color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></systemColor>
+        <systemColor name="systemGroupedBackgroundColor"><color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="secondarySystemGroupedBackgroundColor"><color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></systemColor>
+        <systemColor name="secondaryLabelColor"><color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="tertiaryLabelColor"><color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.29999999999999999" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="systemFillColor"><color red="0.47058823529411764" green="0.47058823529411764" blue="0.50196078431372548" alpha="0.20000000000000001" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="systemIndigoColor"><color red="0.34509803921568627" green="0.33725490196078434" blue="0.83921568627450982" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="systemBlueColor"><color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="systemRedColor"><color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="systemYellowColor"><color red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="systemGreenColor"><color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="systemPurpleColor"><color red="0.68627450980392157" green="0.32156862745098042" blue="0.87058823529411766" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+        <systemColor name="systemOrangeColor"><color red="1" green="0.58431372549019611" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+    </resources>
+</document>
